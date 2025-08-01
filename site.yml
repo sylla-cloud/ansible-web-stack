@@ -1,0 +1,9 @@
+- name: Déploiement d'une stack web sécurisée
+  hosts: web
+  become: true
+  roles:
+    - users
+    - firewall
+    - apache
+    - monitoring
+

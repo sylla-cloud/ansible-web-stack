@@ -1,0 +1,8 @@
+# roles/users/tasks/main.yml
+- name: Créer des utilisateurs
+  user:
+    name: "{{ item.name}}"
+    groups: "{{ item.groups}}"
+    state: present
+  loop: "{{ users}}"
+

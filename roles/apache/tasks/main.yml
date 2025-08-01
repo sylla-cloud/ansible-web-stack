@@ -1,0 +1,12 @@
+# roles/apache/tasks/main.yml
+- name: Installer Apache et PHP
+  yum:
+    name: "{{ item}}"
+    state: present
+  loop: "{{ web_packages}}"
+
+- name: Démarrer Apache
+  service:
+    name: httpd
+    state: started
+    enabled: true

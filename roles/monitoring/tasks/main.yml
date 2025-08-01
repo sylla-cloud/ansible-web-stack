@@ -1,0 +1,12 @@
+# roles/monitoring/tasks/main.yml
+- name: Copier le script de surveillance
+  copy:
+    src: "{{ monitoring_script}}"
+    dest: /usr/local/bin/{{ monitoring_script}}
+    mode: '0755'
+
+- name: Planifier la tâche cron
+  cron:
+    name: "Vérification de l'espace disque"
+    job: "/usr/local/bin/{{ monitoring_script}}"
+    minute: "*/30"

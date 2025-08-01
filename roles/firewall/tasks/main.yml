@@ -1,0 +1,14 @@
+# roles/firewall/tasks/main.yml
+- name: Ouvrir les ports nécessaires
+  firewalld:
+    port: "{{ item}}/tcp"
+    permanent: true
+    state: enabled
+  loop: "{{ firewall_ports}}"
+  notify: Reload firewalld
+
+# roles/firewall/handlers/main.yml
+- name: Reload firewalld
+  service:
+    name: firewalld
+    state: reloaded

@@ -1,0 +1,11 @@
+web_packages:
+  - httpd
+  - php
+firewall_ports:
+  - 22
+  - 80
+  - 443
+users:
+  - name: webadmin
+    groups: wheel
+monitoring_script: check_disk.sh
